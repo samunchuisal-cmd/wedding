@@ -753,7 +753,41 @@
       font-size: 13px;
       cursor: pointer;
     }
+
+    /* 9. SHARE BAR */
+    .share-section {
+      padding: 28px 24px 18px;
+      background: var(--bg);
+      text-align: center;
+      border-top: 1px solid var(--line);
+    }
+    .share-btn-kakao {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: #FEE500;
+      color: #191600;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(254, 229, 0, 0.35);
+    }
+    .share-btn-kakao:active {
+      transform: scale(0.99);
+    }
+    .share-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
   </style>
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"></script>
 </head>
 <body>
   <main class="sheet">
@@ -1027,6 +1061,17 @@
         <div class="closing-meta">2027. 04. 10 · JEONGHUN &amp; WONJIN</div>
       </div>
     </section>
+
+    <!-- 9. SHARE -->
+    <section class="share-section">
+      <button class="share-btn-kakao" id="kakaoShareBtn" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#191600" aria-hidden="true">
+          <path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.86 5.31 4.65 6.72-.15.56-.96 3.59-.99 3.82 0 0-.02.17.09.23.11.07.24.02.24.02.32-.04 3.74-2.44 4.33-2.86.54.08 1.11.12 1.68.12 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+        </svg>
+        카카오톡으로 청첩장 공유하기
+      </button>
+      <div class="share-note">버튼으로 보내면 주소 글자 없이 웨딩 사진 카드로 전달돼요.</div>
+    </section>
   </main>
 
   <!-- LIGHTBOX -->
@@ -1183,6 +1228,43 @@
         head.parentElement.classList.toggle('open');
       });
     });
+
+    // KakaoTalk Share
+    if (window.Kakao && !Kakao.isInitialized()) {
+      Kakao.init('304d1f2e636e07facce274d2acac2d45');
+    }
+    const kakaoBtn = document.getElementById('kakaoShareBtn');
+    if (kakaoBtn) {
+      kakaoBtn.addEventListener('click', () => {
+        if (!window.Kakao || !Kakao.isInitialized()) {
+          alert('카카오 공유 기능을 불러오는 중입니다. 잠시 후 다시 눌러 주세요.');
+          return;
+        }
+        Kakao.Share.sendDefault({
+          objectType: 'feed',
+          content: {
+            title: '조정훈 ♥ 탁원진 결혼합니다',
+            description: '2027년 4월 10일(토) 오전 11시 30분 · 아이티컨벤션 2층 그레이스홀',
+            imageUrl: 'https://samunchuisal-cmd.github.io/wedding/photos/16.jpg',
+            imageWidth: 960,
+            imageHeight: 1440,
+            link: {
+              mobileWebUrl: 'https://samunchuisal-cmd.github.io/wedding/',
+              webUrl: 'https://samunchuisal-cmd.github.io/wedding/'
+            }
+          },
+          buttons: [
+            {
+              title: '모바일 청첩장 보기',
+              link: {
+                mobileWebUrl: 'https://samunchuisal-cmd.github.io/wedding/',
+                webUrl: 'https://samunchuisal-cmd.github.io/wedding/'
+              }
+            }
+          ]
+        });
+      });
+    }
   </script>
 </body>
 </html>

@@ -1360,8 +1360,9 @@
         if (btn.contains(e.target)) return;
         if (!userPaused && audio.paused) tryPlay();
       }
-      document.addEventListener('pointerdown', onFirstTouch, { passive: true });
-      document.addEventListener('click', onFirstTouch);
+      ['pointerdown', 'pointerup', 'touchend', 'click'].forEach((type) => {
+        document.addEventListener(type, onFirstTouch, { passive: type !== 'click' });
+      });
     })();
   </script>
 </body>
